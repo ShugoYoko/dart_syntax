@@ -1,0 +1,24 @@
+#2 制御文、関数、例外処理
+1) 以下の処理を記載せよ。
+ 1-1) (型推論) lists = ['l', 'i', 's', 't'] → foreach文で全ての値をそれぞれ出力
+ 1-2) (型推論) maps = ["k": "m", "e": "a"] → foreach文で全ての値をそれぞれ出力
+ 1-3) for回数文で0から4を出力 → for-in文でlistsの'i', 's'以外出力
+ 1-4) (型推論) w=0 → while無限ループでw++とし、w=3の時終了、w=1の時「"wは$w"」、その他では「"w=$w"」を出力
+ 1-5) (型推論) dw=0 → do-while文でdw++とし、dw=3未満の時「"dw=$dw"」を出力
+ 1-6) (型推論) command = 'CLOSED' → switch文でcommandが'CLOSED'の時commandを出力しラベルNoを実施 → ラベルNoではprint('Now_Close')を実行し終了
+2) 以下の処理を記載せよ。
+ 2-1) 関数testAddを定義(引数:int a,int b 戻り値:int 処理:"$a+$b"を出力しa+bを返す)
+ 2-2) 関数enableFlagを定義(名前付き引数:bool bold, bool hiden null許容　戻り値なし　処理:"$bold $hiden"を出力)
+ 2-3) 関数sayを定義(引数:String from, String msg, 順序付き任意引数 device でデフォルト値 pc を設定　戻り値:String 処理："$from says $msg device:$device"を返却)
+ 2-4) main処理:const x = 11 → const y = 12 → final z=(testAdd 引数 x,y で実行) → print("$z");
+      アロー関数:oneline 引数a,b 戻り値:a+b を作成 → oneline 引数 1,2 を実行した値を出力
+      enableFlagにでhidenのみtrueで実行 → say 引数"Tom", "hello", 'ios'を実行した値を出力
+3) 以下の処理を記載せよ。
+ 3-1) 関数errorFnを定義(引数なし、戻り値なし、
+ 　　処理:try文でException("例外")を投げる → Exceptionに限定してCatchしprint(e)し再スロー → 最終的にprint('finally')を実施)
+ 3-2) main処理:try文でerrorFnを実行し、型を限定せずエラーとスタックトレースを取得し、スタックトレースを出力
+
+
+
+
+

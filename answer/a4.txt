@@ -1,0 +1,103 @@
+#4 ジェネリクス、typedef、文字列操作、カスケード記法
+1)
+// 型の制限をするときは型のextendsを使う
+T sum<T extends num>(List<T> lists, T start) {
+  num total = start;
+  lists.forEach((val) {
+    total += val;
+  });
+  return total as T;
+}
+
+class Cache<T> {
+  Map<String, T> store = {};
+  T getByKey(String key) {
+    return store[key] as T;
+  }
+
+  void setByKey(String key, T val) {
+    store.addAll({key: val});
+  }
+}
+
+main() {
+  print(sum<int>([1, 2, 3], 4));
+  //sum([1, 2, 3], 4) でもok
+  var c1 = Cache<double>();
+  c1.setByKey("pi", 3.124);
+  print(c1.getByKey("pi"));
+}
+2)
+typedef Comp<T> = T Function(T a, T b);
+
+main() {
+  int add(int a, int b) => a + b;
+  Comp<int> c1 = add;
+  print("add:${c1(3, 4)}");
+  //文字列置換
+  print("Dart Program".replaceAll("a", "@"));
+  // 正規表現 RegExp
+  var text = """
+改行しました。
+確認""";
+  print(text);
+  //カスケード記法
+  var fullString = StringBuffer()
+    ..write('Use a StringBuffer for ')
+    ..writeAll(['efficient', 'string', 'creation'], ' ')
+    ..toString();
+  print(fullString);
+}
+3)
+// 非同期関数（async）、Future<データ型>で戻り値を返却する必要がある
+Future<String> lookupVersion() async => "1.0.0";
+
+// 同期ジェネレータ
+// yieldの値が順次返却される
+Iterable<int> countIterator(int n) sync* {
+  int k = 0;
+  while (k < n) yield k++;
+}
+
+// 非同期ジェネレータ
+Stream<int> countAsync(int n) async* {
+  int k = 0;
+  while (k < n) yield k++;
+}
+
+main() async {
+  var version = await lookupVersion();
+  print(version);
+  var countS = countIterator(3);
+  countS.forEach((val) => print("sync:$val"));
+  var countAs = countAsync(3);
+  // Streamの同期待ちにはawait forを使う。yieldの結果を順次取り出すイメージ
+  await for (var i in countAs) {
+    print("Async:$i");
+  }
+  // streamの結果を非同期で受け取るにはlistenで結果を待つ
+  var countAs2 = countAsync(3);
+  countAs2.listen((val) => print("listen:$val"));
+}
+4)
+import 'dart:io';
+import 'dart:isolate';
+
+void isolate(SendPort send) {
+  for (var i = 0; i < 10; i++) {
+    print("waiting: $i");
+  }
+  send.send("finished!");
+}
+
+main() async {
+  final receive = ReceivePort();
+  final send = receive.sendPort;
+  // アイソレータ（スレッド処理）を実行
+  await Isolate.spawn(isolate, send);
+  // アイソレータの結果待ち
+  receive.listen((msg) {
+    print("message from another Isolate: $msg");
+    exit(0);
+  });
+}

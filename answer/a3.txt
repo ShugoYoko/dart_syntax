@@ -1,0 +1,110 @@
+#3 クラス
+1)
+abstract interface class Animal {
+  void greet();
+}
+
+class Person implements Animal {
+  String firstName;
+  String lastName;
+  //引数をフィールド値にするコンストラクタ
+  Person(this.firstName, this.lastName);
+  //どうライブリーのみアクセス可能
+  String? _member;
+  //ゲッター・セッター
+  String? get member => _member;
+  set member(String m) => _member = m;
+
+  //名前付きコンストラクタ＝＞特定の初期状態や設定を持つインスタンスを生成する場合などに非常に便利
+  Person.orgin() : firstName = "鈴木", lastName = "一郎";
+  //メンバー関数:インスタンス化したら呼び出し可能
+  //オーバーロードできないから任意引数で対応
+  void greet() {
+    print("p greet:$firstName:$lastName");
+  }
+
+  //静的メンバ変数、関数
+  static const cap = 16;
+  static void hello() {
+    print("static hello");
+  }
+
+  call() => "call $firstName $lastName";
+}
+
+//extendは1つ,implementsは複数可
+class Engineer extends Person implements Animal {
+  final String name;
+  // 親クラスのコンストラクタを呼ぶには初期化子（:）でsuperを使う
+  // メンバ変数の初期化も初期化子内で行える
+  Engineer(String firstName, String lastName)
+    : name = "",
+      super(firstName, lastName);
+
+  Engineer.orgin() : name = "Engineer", super.orgin() {
+    print("e origin");
+  }
+
+  factory Engineer.instance(bool flag) {
+    var instance = flag ? Engineer.orgin() : Engineer("suzuki", "ichiro");
+    return instance;
+  }
+  // メソッドの上書き
+  // @overrideは任意（けど書いたほうがわかりやすい）
+  @override
+  void greet() {
+    super.greet();
+    print("override");
+  }
+}
+
+main() {
+  var p1 = Person("A", "B");
+  p1.member = "test";
+  print(p1.member);
+  p1.greet();
+  var p2 = Person.orgin();
+  print("${p2.firstName} ${p2.lastName}");
+  print(p2());
+  print(Person.cap);
+  Person.hello();
+  var e1 = Engineer("C", "D");
+  var e2 = Engineer.orgin();
+  print(e2.name);
+  var e3 = Engineer.instance(false);
+  e3.greet();
+}
+// 演算子のオーバーライド（演算子の振る舞いをメソッドの処理に上書きする）:分かりにくいから最小限
+//Vector class内で Vector operator +(Vector v) => Vector(x + v.x, y + v.y);
+
+2)
+mixin Musical {
+  // mixinはコンストラクタは定義できない 機能の部品化が可能
+  void Play() {
+    print("play");
+  }
+}
+
+//class Musician extends Performer with Musical のようにextendsの後に書くのも可能
+class Person with Musical {
+  String? name;
+  Person(String n) {
+    this.name = n;
+  }
+}
+
+enum Color { red, green }
+
+main() {
+  var p1 = Person("test");
+  p1.Play();
+  var c1 = Color.red;
+  switch (c1) {
+    case Color.red:
+      print("red");
+      break;
+    case Color.green:
+      print("green");
+      break;
+  }
+}

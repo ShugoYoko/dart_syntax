@@ -1,0 +1,62 @@
+#1 エントリーポイント、四則演算、変数定義と基本的な型、定数
+1)
+main() {
+  //1行
+  /*
+    複数行
+     */
+  print("Hello World");
+}
+2)
+main() {
+  print(1 + 2 - 3);
+  print(3 * 10 / 2);
+  print(30 % 7);
+}
+3)
+main() {
+  var a = 1;
+  a = 2;
+  print("aの値は$aです");
+}
+4)
+main() {
+  int a = 10;
+  double b = 20.0;
+  String c = "test";
+  bool d = true;
+  print("$a,$b,$c,$d");
+  List e = [1, 2, 3];
+  e.add(4); //末尾追加
+  e.remove(4);
+  print("$e,${e.length},${e[0]}");
+  Set f = {"A", "B", "C"};
+  f.add("A");
+  f.remove("B");
+  print("$f,${f.length},${f.toList()[1]}");
+  Map g = {"first": 1, "second": 2};
+  g.addAll({"third": 3});
+  g.remove("third");
+  print("$g,${g.length},${g["second"]}");
+  //絵文字なども扱える Runes 型
+  //   Runes i = new Runes(
+  //     '\u2665  \u{1f605}  \u{1f60e}  \u{1f47b}  \u{1f596}  \u{1f44d}',
+  //   );
+  //   print(new String.fromCharCodes(i));
+
+  //Symbol 識別子を効率的に扱い、難読化や高速な比較を行うための軽量なトークン:`noSuchMethod` などの高度なフックや名前付き引数の内部処理で活躍
+  //   Symbol s = #test;
+  //   print(s);
+  dynamic h = 1;
+  h = 'test';
+  print(h);
+  print(double.parse("42.3") == 42.3);
+  print(42.3.toString() == "42.3");
+}
+5)
+main() {
+  final k = 1;
+  const l = "test";
+  List m = const [1, 2, 3];
+  print("$k,$l,$m");
+}

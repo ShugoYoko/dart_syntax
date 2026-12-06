@@ -1,0 +1,23 @@
+#4 ジェネリクス、typedef、文字列操作、カスケード記法、非同期処理、アイソレータ
+1)以下の処理を記載せよ。
+ 1-1) 関数:sum 戻り値:T<型制約:num> 引数:List<T> lists, T start 処理:total = start としforeachで足していく
+ 1-2) クラス:Cache ジェネリクスTを利用 プロパティ:Map<String, T> store 空で宣言
+ 　　メソッド:getByKey 引数:String key 戻り値:store[key]  メソッド:setByKey 引数:String key, T val 戻り値:void 処理:storeにkey,valを追加
+ 1-3)main処理:sum 引数lists=[1,2,3],start=4 で結果出力 → c1=Cache T:double で生成 
+ 　　→ c1にてsetByKey("pi", 3.124)を実施　→ c1のgetByKey("pi")の結果を出力
+2)以下の処理を記載せよ。
+ 2-1)型定義:Comp<T> 関数:戻り値 T 引数 T a,T b
+ 2-2)main処理:アロー関数add 引数int a,int b 戻り値:a+b を作成 → Comp<int> c1にaddを代入 → ["add:${c1(3, 4)}"]を出力
+ 　→ "Dart Program"のaを@に置換して出力 → text=[改行しました。<改行>確認]を代入しprint(text)を実施
+ 　→ カスケード記法で次の内容と同等の処理を実施し出力.
+   =var sb = StringBuffer(); sb.write('Use a StringBuffer for '); sb.writeAll(['efficient', 'string', 'creation'], ' '); var fullString = sb.toString();
+3)以下の処理を記載せよ。
+ 3-1)非同期関数:lookupVersion 引数なし 戻り値:"1.0.0"
+ 3-2)同期ジェネレータ:countIterator(int n) 戻り値:int 処理:int k = 0; while (k < n) のとき k++を返却
+ 3-3)非同期ジェネレータ:countAsync(int n) 戻り値:int 処理:countIteratorと同様
+ 3-4)main処理:version=lookupVersionの結果 → print(version)
+ ⇒ var countS = countIterator(3); → forEachで"sync:$val"を出力
+ ⇒ var countAs = countAsync(3); → 同期待ちでprint("Async:$i"); →  var countAs2 = countAsync(3); →　非同期でprint("listen:$val")
+4)以下の処理を記載せよ。
+ 4-1)関数:isolate 引数:送りポート send 戻り値:void 処理:  for (var i = 0; i < 10; i++) { print("waiting: $i"); → "finished!"を送信
+ 4-2)main処理:final receive =(受信ポート) → final send =(送信) → アイソレータ（スレッド処理）を実行 → アイソレータの結果待ち:print("message from another Isolate: $msg"); → exit(0);

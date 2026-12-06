@@ -1,0 +1,27 @@
+#3 クラス、ミックスイン、列挙型
+1)以下の処理を記載せよ。
+ 1-1) インターフェースAnimalを実装　メソッド:void greet()
+ 1-2) クラスPersonをAnimalを継承して作成
+ 　プロパティ:String firstName, String lastName, String? member<プライベート>
+ 　引数をフィールド値にするコンストラクタ、memberのゲッターとセッター
+ 　名前付きコンストラクタ：orgin()　初期値　firstName = "鈴木", lastName = "一郎"
+ 　メンバー関数greetの実装:print("p greet:$firstName:$lastName");
+ 　静的メンバ定数:cap = 16、静的メソッド:void hello() 実装 print("static hello");
+   インスタンス()で呼び出せる関数:戻り値 "call $firstName $lastName"
+ 1-3) クラスEngineerをPerson,Animalを継承して作成
+　 プロパティ:final String name
+   コンストラクタ:引数 String firstName, String lastName 処理:name = ""とPersonのコンストラクタに代入
+   名前付きコンストラクタ:orgin() 処理:name = "Engineer" → Personのorigin呼び出し → print("e origin")
+   ファクトリーメソッド:instance(bool flag) 処理:flagがtrueならEngineer.orgin()、falseならEngineer("suzuki", "ichiro")を返却
+   上書き:greet 処理:Personのgreetを呼び出し後、print("override")
+ 1-4) main処理:Personの引数["A", "B"]でインスタンスp1生成 → p1のmemberに"test"代入後、その値を出力 → p1のgreet実施
+　　→　Personのoriginでp2生成　→　p2のfirstNameとlastNameを出力 → p2() の値を出力
+　　→  静的定数capの出力と静的メソッドhelloを実行
+　　→　Engineerの引数["C", "D"]でe1生成 → Engineerのorginでe2生成 → e2のnameを出力 → Engineerのinstanceでfalseでe3生成し、greet()を実行
+2)以下の処理を記載せよ。
+ 2-1)ミックスイン:Musical メソッド:void Play() { print("play"); }
+ 2-2)クラス:Perosn (Musicalを有する) プロパティ:String? name; コンストラクタ:引数 String nでnameに代入
+ 2-3)列挙型:Color 要素:red, green
+ 2-4)main処理:(型推論) p1=Perosnインスタンス<"test"> → p1のPlayを呼び出し 
+  → c1にColorのredを代入 → switchでc1がredのときprint("red")、c1がgreenのときprint("green")で出力
+

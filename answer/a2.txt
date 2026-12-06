@@ -1,0 +1,98 @@
+#2 制御文
+1)
+main() {
+  var lists = ['l', 'i', 's', 't'];
+  lists.forEach((v) => print(v));
+  var maps = {"k": "m", "e": "a"};
+  maps.forEach((key, value) => print("$key:$value"));
+
+  //0から4を出力
+  for (var i = 0; i < 5; i++) {
+    print(i);
+  }
+
+  //l,t 出力
+  for (var i in lists) {
+    //skip
+    if (i == 'i' || i == 's') continue;
+    print(i);
+  }
+
+  var w = 0;
+  while (true) {
+    w++;
+    if (w == 3) {
+      break;
+    } else if (w == 1) {
+      print("wは$w");
+    } else {
+      print("w=$w");
+    }
+  }
+
+  //do-while
+  var dw = 0;
+  do {
+    dw++;
+    print("dw=$dw");
+  } while (dw < 3);
+
+  //switch
+  var command = 'CLOSED';
+  switch (command) {
+    case 'CLOSED':
+      print(command);
+      continue No;
+    No:
+    case 'A':
+      print('Now_Close');
+      break;
+  }
+}
+2)
+int testAdd(int a, int b) {
+  print("$a+$b");
+  return a + b;
+}
+
+//{}名前付き引数
+void enableFlag({bool? bold, bool? hiden}) {
+  print("$bold $hiden");
+}
+
+//[]は順序付き任意引数でデフォルト値の設定可能
+String say(String from, String msg, [String device = "pc"]) {
+  return "$from says $msg device:$device";
+}
+
+main() {
+  const x = 11;
+  const y = 12;
+  final z = testAdd(x, y);
+  print("$z");
+  int oneline(a, b) => a + b;
+  // int oneline(a,b){ return a + b } と等価
+  print(oneline(1, 2));
+  enableFlag(hiden: true);
+  print(say("Tom", "hello", 'ios'));
+}
+3)
+void errorFn() {
+  try {
+    throw Exception("例外");
+  } on Exception catch (e) {
+    print(e);
+    // rethrowでtry-catch-finallyブロックの外に例外を投げ直す事ができる（関数の外などでcatchする必要あり）
+    rethrow;
+  } finally {
+    print('finally');
+  }
+}
+
+main() {
+  try {
+    errorFn();
+  } catch (e, s) {
+    print(s);
+  }
+}
